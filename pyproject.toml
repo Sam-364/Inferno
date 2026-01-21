@@ -1,0 +1,87 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "inferno-llm"
+version = "0.1.0"
+description = "Production-grade LLM inference engine with PagedAttention, RadixAttention, and continuous batching"
+readme = "README.md"
+license = {text = "Apache-2.0"}
+requires-python = ">=3.9"
+authors = [
+    {name = "Inferno Team"}
+]
+keywords = ["llm", "inference", "transformer", "vllm", "sglang", "paged-attention"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: Apache Software License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+    "torch>=2.0",
+    "transformers>=4.40",
+    "safetensors",
+    "fastapi>=0.100",
+    "uvicorn[standard]",
+    "pydantic>=2.0",
+    "numpy",
+    "accelerate",
+    "sentencepiece",
+    "tiktoken",
+    "sse-starlette",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+    "pytest-asyncio",
+    "httpx",
+    "black",
+    "ruff",
+    "mypy",
+]
+flash = [
+    "flash-attn>=2.5",
+]
+
+[project.scripts]
+inferno = "inferno.api.server:main"
+
+[project.urls]
+Homepage = "https://github.com/inferno-llm/inferno"
+Documentation = "https://github.com/inferno-llm/inferno#readme"
+Repository = "https://github.com/inferno-llm/inferno"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["inferno*"]
+
+[tool.black]
+line-length = 100
+target-version = ["py39", "py310", "py311", "py312"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py39"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "N", "UP", "B", "C4"]
+ignore = ["E501", "B008"]
+
+[tool.mypy]
+python_version = "3.9"
+warn_return_any = true
+warn_unused_configs = true
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]

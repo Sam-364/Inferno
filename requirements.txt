@@ -1,0 +1,27 @@
+# Core dependencies
+torch>=2.0
+transformers>=4.40
+safetensors
+numpy
+accelerate
+
+# Tokenization
+sentencepiece
+tiktoken
+
+# API server
+fastapi>=0.100
+uvicorn[standard]
+pydantic>=2.0
+sse-starlette
+
+# Optional: FlashAttention (requires CUDA)
+# flash-attn>=2.5
+
+# Development
+pytest>=7.0
+pytest-asyncio
+httpx
+black
+ruff
+mypy
